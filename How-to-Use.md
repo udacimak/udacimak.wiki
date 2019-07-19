@@ -325,3 +325,9 @@ In this case, you may want to run the render process again.
 It should take a few seconds per Nanodegree/course because the CLI doesn't
 re-download online media files when re-render a course.
 Also see [note above](#re-rendering-a-course)
+
+[example-download]: img/example-download.gif
+[example-render]: img/example-render.gif
+[example-rerender]: img/example-rerender.gif
+[example-html-lesson-01]: img/example-html-lesson-01.jpg
+[example-html-lesson-02]: img/example-html-lesson-02.jpg
