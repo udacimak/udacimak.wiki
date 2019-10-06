@@ -11,12 +11,25 @@ computer.
 _Please read further instruction below for detailed usage._
 
 ### Contents
-- [`settoken`: Set Udacity Authentication Token](#settoken-set-udacity-authentication-token)
-- [`listnd`: List your Nanodegree keys](#listnd-list-your-nanodegree-keys)
-- [`download`: Download course content as JSON data from Udacity API](#download-download-course-content-as-JSON-data-from-udacity-api)
-- [`render`: Render downloaded JSON course contents](#render-render-downloaded-json-course-contents)
-- [`renderdir`: Iteratively render multiple JSON course contents](#renderdir-Iteratively-render-multiple-JSON-course-contents)
-- [Log Files](#log-files)
+- [How to use](#how-to-use)
+  - [Contents](#contents)
+  - [`settoken`: Set Udacity Authentication Token](#settoken-set-udacity-authentication-token)
+  - [Security Note](#security-note)
+  - [`listnd`: List your Nanodegree keys](#listnd-list-your-nanodegree-keys)
+  - [Additional Information](#additional-information)
+  - [Course key](#course-key)
+  - [`download`: Download course content as JSON data from Udacity API](#download-download-course-content-as-json-data-from-udacity-api)
+    - [Important downloaded directory note](#important-downloaded-directory-note)
+    - [Note regarding workspaces](#note-regarding-workspaces)
+  - [`render`: Render downloaded JSON course contents](#render-render-downloaded-json-course-contents)
+    - [Important render directory note](#important-render-directory-note)
+    - [Re-rendering a Course](#re-rendering-a-course)
+    - [Watching Video with Subtitles](#watching-video-with-subtitles)
+  - [`renderdir`: Iteratively render multiple JSON course contents](#renderdir-iteratively-render-multiple-json-course-contents)
+  - [Log Files](#log-files)
+- [Note to Windows OS users:](#note-to-windows-os-users)
+- [Breaking Changes from Udacity API](#breaking-changes-from-udacity-api)
+  - [CLI Update Note](#cli-update-note)
 
 ### `settoken`: Set Udacity Authentication Token
 First, your __Udacity authentication token__
@@ -138,6 +151,7 @@ You should not modify the structure of the downloaded directory:
 directory.
 
 #### Note regarding workspaces
+
 Udacity has a number of types of workspaces for projects and
 quizzes/exercises, including Jupyter Notebook workspaces, IDE workspaces.
 The files of these workspaces are not downloadable, so all your workspaces
@@ -162,10 +176,12 @@ udacimak render PATH_TO_DOWNLOADED_COURSE_JSON_DIRECTORY --targetdir OPTIONAL_TA
 
 __Parameters:__
 
-```
--t, --targetdir <targetdir>  (Optional) Target directory to save rendered course contents
--v, --verbose                (Optional) Force youtube-dl to log debugging information
---userquizanswer             (Optional) Force rendering user's Programming Question code answer
+```txt
+-t, --targetdir <targetdir>   (Optional) Target directory to save rendered course contents
+-d, --delay-youtube <number>  (Optional) Add delay in seconds between Youtube downloads
+-s, --subtitles               (Optional) Download Youtube video subtitles
+-v, --verbose                 (Optional) Force youtube-dl to log debugging information
+--userquizanswer              (Optional) Force rendering user's Programming Question code answer
 ```
 
 ![Render Example GIF][example-render]
@@ -265,15 +281,18 @@ udacimak renderdir PATH_TO_DIRECTORY
 
 __Parameters:__
 
-```
--t, --targetdir <targetdir>  (Optional) Target directory to save rendered course contents
--v, --verbose                (Optional) Force youtube-dl to log debugging information
---userquizanswer             (Optional) Force rendering user's Programming Question code answer
+```txt
+-t, --targetdir <targetdir>   (Optional) Target directory to save rendered course contents
+-d, --delay-youtube <number>  (Optional) Add delay in seconds between Youtube downloads
+-s, --subtitles               (Optional) Download Youtube video subtitles
+-v, --verbose                 (Optional) Force youtube-dl to log debugging information
+--userquizanswer              (Optional) Force rendering user's Programming Question code answer
 ```
 
 ### Log Files
 Please note that the CLI will produce log files in the working directory of
 your terminal, including:
+
 - `udacimak.error.log`
 - `udacimak.info.log`
 
