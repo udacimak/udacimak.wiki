@@ -13,7 +13,9 @@ _Please read further instruction below for detailed usage._
 ### Contents
 - [How to use](#how-to-use)
   - [Contents](#contents)
-  - [`settoken`: Set Udacity Authentication Token](#settoken-set-udacity-authentication-token)
+  - [Authentication](#authentication)
+    - [Method 1: `login` - Authenticate with Udacity user's email and password](#method-1-login---authenticate-with-udacity-users-email-and-password)
+    - [Method 2: `settoken` - Authenticate directly using Udacity Authentication Token](#method-2-settoken---authenticate-directly-using-udacity-authentication-token)
   - [Security Note](#security-note)
   - [`listnd`: List your Nanodegree keys](#listnd-list-your-nanodegree-keys)
   - [Additional Information](#additional-information)
@@ -31,26 +33,32 @@ _Please read further instruction below for detailed usage._
 - [Breaking Changes from Udacity API](#breaking-changes-from-udacity-api)
   - [CLI Update Note](#cli-update-note)
 
-### `settoken`: Set Udacity Authentication Token
-First, your __Udacity authentication token__
-(officially called __JSON Web Tokens (JWT)__)
-should be configured so that the
-cli can download course contents from Udacity API:
+### Authentication
+
+Before courses and Nanodegrees can be downloaded, we need to retrieve and store the JWT token locally in the CLI's setting so that the CLI can authenticate with Udacity API. Below are the two methods to do this.
+
+#### Method 1: `login` - Authenticate with Udacity user's email and password
+
+```shell
+udacimak login
+```
+
+The login command prompts for your Udacity email and password. The CLI will then get the JWT from Udacity API's response and store it locally.
+
+#### Method 2: `settoken` - Authenticate directly using Udacity Authentication Token
 
 ```shell
 udacimak settoken YOUR_UDACITY_AUTH_TOKEN
 ```
 
-Udacity authentication token can be found in Udacity website browser _cookies_.
-To get your Udacity authentication, follow these steps:
+Udacity authentication token can be found in Udacity website browser _cookies_. To get your Udacity authentication, follow these steps:
+
 1. Visit classroom.udacity.com and log in
 1. Open the __Developer Tools__ (press `Cmd + Opt + J` on MacOS or `F12` on Windows)
-1. Go to __Application__ tab, then __Storage > Cookies >
-`https://classroom.udacity.com`__.
+1. Go to __Application__ tab, then __Storage > Cookies > `https://classroom.udacity.com`__.
 1. Find `_jwt` key, its __Value__ is the __Udacity authentication token__.
 
-Alternatively, copy the Javascript code below in the __Console__ in
-__Developer Tools__, it will get the token and copy it to _clipboard_ for you:
+Alternatively, copy the Javascript code below in the __Console__ in __Developer Tools__, it will get the token and copy it to _clipboard_ for you:
 
 ```js
 /**
