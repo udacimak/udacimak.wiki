@@ -1,0 +1,3 @@
+- [Home](https://github.com/udacimak/udacimak/wiki)
+- [Install & Update](https://github.com/udacimak/udacimak/wiki/Install-&-Update)
+- [How to Use](https://github.com/udacimak/udacimak/wiki/How-to-Use)
