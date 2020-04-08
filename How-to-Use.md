@@ -28,7 +28,6 @@ _Please read further instruction below for detailed usage._
     - [Re-rendering a Course](#re-rendering-a-course)
     - [Watching Video with Subtitles](#watching-video-with-subtitles)
   - [`renderdir`: Iteratively render multiple JSON course contents](#renderdir-iteratively-render-multiple-json-course-contents)
-  - [Log Files](#log-files)
 - [Note to Windows OS users:](#note-to-windows-os-users)
 - [Breaking Changes from Udacity API](#breaking-changes-from-udacity-api)
   - [CLI Update Note](#cli-update-note)
@@ -296,20 +295,6 @@ __Parameters:__
 -v, --verbose                 (Optional) Force youtube-dl to log debugging information
 --userquizanswer              (Optional) Force rendering user's Programming Question code answer
 ```
-
-### Log Files
-Please note that the CLI will produce log files in the working directory of
-your terminal, including:
-
-- `udacimak.error.log`
-- `udacimak.info.log`
-
-The log files will contain the latest CLI output of the commands.
-They are limited to 10MB per file
-
-If you face any issue, you may want to share the section of the log file content
-that contains error log to the developer when reporting the issue.
-
 
 ## Note to Windows OS users:
 The CLI is prone to some known issues when using on Windows:
