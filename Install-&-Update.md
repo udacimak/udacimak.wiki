@@ -9,6 +9,8 @@
   npm install -g udacimak
   ```
 
+1. For Windows users: Udacimak uses `youtube-dl` to download Youtube videos. `youtube-dl` requires [Microsoft Visual C++ 2010 Redistributable Package (x86)](https://www.microsoft.com/en-US/download/details.aspx?id=5555) (see https://ytdl-org.github.io/youtube-dl/download.html). If you face errors regarding Youtube download while using Udacimak, install the package first to see if it resolves the issue.
+
 ### Update
 
 To update to the latest version, run the same `install` command:
@@ -18,6 +20,7 @@ npm install -g udacimak
 ```
 
 ## Change Log
+
 We do not generate change log files for this project.
 
 But if desired, you can check changes in a new release by looking at the
